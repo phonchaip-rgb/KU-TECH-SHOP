@@ -1,0 +1,17 @@
+import express from 'express';
+import * as memberC from '../controllers/memberController.js';
+import * as cartC from '../controllers/cartController.js';
+import { memberAuth, adminAuth } from '../middleware/auth.js';
+const router=express.Router();
+router.get('/members/detail',memberC.getMember);
+router.get('/members/logout',memberC.logoutMember);
+router.post('/members',memberC.postMember);
+router.post('/members/login',memberC.loginMember);
+router.put('/members/me',...memberAuth,memberC.updateMyProfile);
+router.patch('/members/me/password',...memberAuth,memberC.changePassword);
+router.post('/members/uploadimg',...memberAuth,memberC.uploadMember);
+router.get('/members',...adminAuth,memberC.listMembers);
+router.patch('/members/:email/status',...adminAuth,memberC.setMemberStatus);
+router.patch('/members/:email/role',...adminAuth,memberC.setMemberRole);
+router.get('/members/:email/orders',...adminAuth,cartC.listAllOrders);
+export default router;
